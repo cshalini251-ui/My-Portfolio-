@@ -35,17 +35,18 @@
 
     html, body {
       width: 100%;
+      min-height: 100%;
       background-color: #0b0809;
       color: var(--ivory);
       font-family: var(--sans);
       overscroll-behavior: none;
-      overflow-x: hidden;
     }
 
     /* Fixed full-viewport scroll animation canvas */
     #canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100vw;
       height: 100vh;
       display: block;
@@ -56,8 +57,11 @@
     /* Subtle readability vignette without hiding the animation */
     .scrim {
       position: fixed;
-      inset: 0;
-      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
       pointer-events: none;
       background:
         radial-gradient(circle at 65% 45%, rgba(10, 6, 8, 0.08) 0%, rgba(10, 6, 8, 0.48) 100%),
@@ -66,8 +70,9 @@
 
     main {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
+      overflow-x: clip;
     }
 
     .container {
@@ -1030,27 +1035,38 @@
 
       function preloadFrames() {
         const loadRest = () => {
-          for (let i = 2; i <= FRAME_COUNT; i++) {
+          let nextIndex = 2;
+          const CONCURRENCY = 6;
+
+          function loadNext() {
+            if (nextIndex > FRAME_COUNT) return;
+            const i = nextIndex++;
             const img = new Image();
             img.decoding = 'async';
-            img.src = FRAME_PATH(i);
             img.onload = () => {
               frames[i - 1] = img;
               if (Math.round(currentFrame) === i - 1 && lastDrawnIndex !== i - 1) {
                 drawFrame(i - 1);
               }
+              loadNext();
             };
+            img.onerror = loadNext;
+            img.src = FRAME_PATH(i);
+          }
+
+          for (let w = 0; w < CONCURRENCY; w++) {
+            loadNext();
           }
         };
 
         const first = new Image();
-        first.src = FRAME_PATH(1);
         first.onload = () => {
           frames[0] = first;
           drawFrame(0);
           loadRest();
         };
         first.onerror = loadRest;
+        first.src = FRAME_PATH(1);
       }
 
       window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
