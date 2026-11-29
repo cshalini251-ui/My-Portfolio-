@@ -1,6 +1,5 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -684,138 +683,258 @@
     }
   </style>
 </head>
-
 <body>
-    <canvas id="canvas"></canvas>
+  <canvas id="canvas"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
 
-    <script>
-        (() => {
-            const FRAME_COUNT = 238;
-            const FRAME_PATH = (index) =>
-                `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+  <nav class="navbar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">SHALINI C</a>
+      <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-year"><span class="star-icon">✦</span> 2026</span>
+    </div>
+  </nav>
 
-            const canvas = document.getElementById('canvas');
-            const ctx = canvas.getContext('2d', { alpha: false });
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <h1 class="hero-title">PORTFOLIO</h1>
+      </div>
 
-            const frames = new Array(FRAME_COUNT);
-            let loadedCount = 0;
+      <div class="container">
+        <div class="hero-body">
+          <div class="hero-intro">
+            <h2 class="hero-role">SOFTWARE &amp; WEB<br />DEVELOPER</h2>
+            <div class="gold-rule"></div>
+            <div class="hero-name">SHALINI C</div>
+            <div class="hero-actions">
+              <a href="resume.html" target="_blank" rel="noopener" class="resume-btn resume-btn-primary">VIEW RESUME</a>
+              <a href="Shalini_C_Resume.pdf" download="Shalini_C_Resume.pdf" class="resume-btn resume-btn-outline">DOWNLOAD RESUME</a>
+            </div>
+          </div>
 
-            let targetFrame = 0;
-            let currentFrame = 0;
-            let lastDrawnIndex = -1;
-            let lastTime = performance.now();
+          <div class="stamp" aria-label="Software and Web Development">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stampCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="rgba(246,241,233,0.75)" font-size="8.2" letter-spacing="3.2" font-family="Inter, sans-serif">
+                <textPath href="#stampCircle">SOFTWARE &amp; WEB DEVELOPMENT •</textPath>
+              </text>
+            </svg>
+            <span class="stamp-letter">S</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function resizeCanvas() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const width = window.innerWidth;
-                const height = window.innerHeight;
+    <!-- 2. PROJECTS -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-label">PROJECTS</h2>
+          <div class="header-line"></div>
+          <a href="https://github.com/cshalini251-ui" target="_blank" rel="noopener" class="header-link">GITHUB.COM/CSHALINI251-UI →</a>
+        </div>
 
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        <div class="projects-grid">
+          <article class="glass-card">
+            <div>
+              <div class="card-index">01</div>
+              <h3 class="card-title">SparkyFit – Personal Fitness Platform</h3>
+            </div>
+            <p class="card-desc">
+              A personal fitness platform concept designed to help users manage their wellness journey. Planned features include individual fitness goals, workout routines, and progress tracking to encourage consistent and healthy habits.
+            </p>
+          </article>
 
-                lastDrawnIndex = -1;
-                drawFrame(Math.round(currentFrame));
-            }
+          <article class="glass-card">
+            <div>
+              <div class="card-index">02</div>
+              <h3 class="card-title">Calculator Application</h3>
+            </div>
+            <p class="card-desc">
+              Developed a calculator application that performs common arithmetic operations through a simple, user-friendly interface. Focused on clear layout, input handling, and accurate calculation logic.
+            </p>
+          </article>
 
-            function findNearestLoaded(index) {
-                if (frames[index] && frames[index].complete && frames[index].naturalWidth > 0) {
-                    return frames[index];
-                }
-                for (let offset = 1; offset < FRAME_COUNT; offset++) {
-                    const prev = index - offset;
-                    if (prev >= 0 && frames[prev] && frames[prev].complete && frames[prev].naturalWidth > 0) {
-                        return frames[prev];
-                    }
-                    const next = index + offset;
-                    if (next < FRAME_COUNT && frames[next] && frames[next].complete && frames[next].naturalWidth > 0) {
-                        return frames[next];
-                    }
-                }
-                return null;
-            }
+          <article class="glass-card">
+            <div>
+              <div class="card-index">03</div>
+              <h3 class="card-title">Personal Portfolio Website</h3>
+            </div>
+            <p class="card-desc">
+              Created a personal portfolio website to present technical skills, educational background, and projects in a structured professional format, helping recruiters and collaborators review experience and work.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            function drawFrame(index) {
-                const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, index));
-                const img = findNearestLoaded(clamped);
-                if (!img) return;
+    <!-- 3. INTERNSHIP EXPERIENCE & EDUCATION -->
+    <section class="exp-edu-section" id="experience">
+      <div class="container">
+        <div class="two-col-grid">
+          <div class="glass-card">
+            <h2 class="col-heading">INTERNSHIP EXPERIENCE</h2>
+            <h3 class="exp-role">AI &amp; Cloud Computing Intern</h3>
+            <p class="exp-company">Aikshetra Tech Solution Private Limited, Tumakuru</p>
+            <ul class="bullet-list">
+              <li>Gained practical exposure to Artificial Intelligence (AI) and Cloud Computing while contributing to real-world project activities.</li>
+              <li>Explored AI and productivity tools including Kimi, Gamma, NotebookLM, Figma, Antigravity, Lovable, and Snitch for research, ideation, visual design, and project workflows.</li>
+              <li>Developed an understanding of how emerging AI tools can support practical problem-solving and project development.</li>
+            </ul>
+          </div>
 
-                const vw = window.innerWidth;
-                const vh = window.innerHeight;
-                const imgRatio = img.naturalWidth / img.naturalHeight;
-                const viewRatio = vw / vh;
+          <div class="stack-col">
+            <div class="glass-card" id="education">
+              <h2 class="col-heading">EDUCATION</h2>
+              <div class="edu-item">
+                <div class="edu-degree">Master of Computer Applications (MCA)</div>
+                <div class="edu-meta">
+                  <span>RV Institute of Technology and Management</span>
+                  <span class="edu-highlight">2026</span>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+                <div class="edu-meta">
+                  <span>Vidya First Grade College, Tumakuru</span>
+                  <span class="edu-highlight">CGPA: 9.07</span>
+                </div>
+              </div>
+            </div>
 
-                let drawWidth, drawHeight, offsetX, offsetY;
-                if (viewRatio > imgRatio) {
-                    drawWidth = vw;
-                    drawHeight = vw / imgRatio;
-                    offsetX = 0;
-                    offsetY = (vh - drawHeight) * 0.5;
-                } else {
-                    drawHeight = vh;
-                    drawWidth = vh * imgRatio;
-                    offsetX = (vw - drawWidth) * 0.5;
-                    offsetY = 0;
-                }
+            <div class="glass-card">
+              <h2 class="col-heading">PROBLEM-SOLVING &amp; LEARNING</h2>
+              <p class="card-desc">
+                Practising coding and problem-solving on LeetCode; developing a stronger understanding of data structures, algorithms, and software development fundamentals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-                lastDrawnIndex = clamped;
-            }
+    <!-- 4. TECHNICAL SKILLS, SOFT SKILLS & CERTIFICATES -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-label">TECHNICAL SKILLS</h2>
+          <div class="header-line"></div>
+        </div>
 
-            function updateTargetFromScroll() {
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                if (maxScroll <= 0) {
-                    targetFrame = 0;
-                    return;
-                }
-                const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-                targetFrame = progress * (FRAME_COUNT - 1);
-            }
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-cat">Programming Languages</div>
+            <p class="skill-items">C, Python, Java, JavaScript</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Backend Technologies</div>
+            <p class="skill-items">Node.js, PHP, RESTful APIs</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Frontend Technologies</div>
+            <p class="skill-items">HTML, CSS, React.js</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Databases</div>
+            <p class="skill-items">MySQL, PostgreSQL, MongoDB</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">APIs &amp; Authentication</div>
+            <p class="skill-items">REST APIs, WebSocket APIs</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Software Concepts</div>
+            <p class="skill-items">Object-Oriented Programming (OOP), Data Structures, Algorithms, Software Development Life Cycle (SDLC)</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Cloud &amp; Platforms</div>
+            <p class="skill-items">Amazon Web Services (AWS), Google Cloud Platform (GCP)</p>
+          </div>
+          <div class="skill-card">
+            <div class="skill-cat">Tools &amp; Platforms</div>
+            <p class="skill-items">Git, GitHub, Linux, Visual Studio Code, MS Office, Jira, Figma, NotebookLM, LeetCode</p>
+          </div>
+        </div>
 
-            function tick(now) {
-                const dt = Math.min((now - lastTime) / 1000, 0.1);
-                lastTime = now;
+        <div class="extras-grid">
+          <div class="skill-card">
+            <div class="skill-cat">Soft Skills</div>
+            <div class="soft-tags">
+              <span class="soft-tag">Communication</span>
+              <span class="soft-tag">Teamwork</span>
+              <span class="soft-tag">Problem-Solving</span>
+              <span class="soft-tag">Adaptability</span>
+              <span class="soft-tag">Time Management</span>
+              <span class="soft-tag">Quick Learning</span>
+              <span class="soft-tag">Attention to Detail</span>
+              <span class="soft-tag">Self-Motivation</span>
+            </div>
+          </div>
 
-                const factor = 1 - Math.exp(-12 * dt);
-                currentFrame += (targetFrame - currentFrame) * factor;
+          <div class="skill-card">
+            <div class="skill-cat">Certificates</div>
+            <ul class="bullet-list">
+              <li>C Programming – Infosys Springboard</li>
+              <li>Java Programming – Great Learning</li>
+            </ul>
+          </div>
 
-                if (Math.abs(targetFrame - currentFrame) < 0.01) {
-                    currentFrame = targetFrame;
-                }
+          <div class="skill-card">
+            <div class="skill-cat">Focus Areas</div>
+            <p class="skill-items">
+              Full-stack web development, RESTful &amp; WebSocket APIs, AI &amp; Cloud Computing workflows, and Data Structures &amp; Algorithms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                const frameIndex = Math.round(currentFrame);
-                if (frameIndex !== lastDrawnIndex) {
-                    drawFrame(frameIndex);
-                }
+    <!-- 5. FOOTER / CONTACT -->
+    <footer class="footer-section" id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-cta">
+            LET'S CREATE<br />SOMETHING<br />IMPACTFUL
+            <span class="star-icon">✦</span>
+          </div>
 
-                requestAnimationFrame(tick);
-            }
+          <div class="footer-col">
+            <h3 class="footer-heading">CONTACT</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:cshalini251@gmail.com">cshalini251@gmail.com</a></li>
+            </ul>
+          </div>
 
-            function preloadFrames() {
-                const first = new Image();
-                first.src = FRAME_PATH(1);
-                first.onload = () => {
-                    frames[0] = first;
-                    loadedCount++;
-                    drawFrame(0);
+          <div class="footer-col">
+            <h3 class="footer-heading">PROFILES</h3>
+            <ul class="footer-links">
+              <li><a href="https://github.com/cshalini251-ui" target="_blank" rel="noopener"><span class="social-badge">GH</span> github.com/cshalini251-ui</a></li>
+              <li><a href="https://linkedin.com/in/shalini-c-303184404" target="_blank" rel="noopener"><span class="social-badge">in</span> linkedin.com/in/shalini-c-303184404</a></li>
+            </ul>
+          </div>
 
-                    for (let i = 2; i <= FRAME_COUNT; i++) {
-                        const img = new Image();
-                        img.decoding = 'async';
-                        img.src = FRAME_PATH(i);
-                        img.onload = () => {
-                            frames[i - 1] = img;
-                            loadedCount++;
-                            if (Math.round(currentFrame) === i - 1 && lastDrawnIndex !== i - 1) {
-                                drawFrame(i - 1);
-                            }
-                        };
-                    }
-                };
-            }
+          <div class="monogram" aria-hidden="true">S/C</div>
+        </div>
+      </div>
+    </footer>
+  </main>
 
-            window.addEventListener('scroll', updateTargetFromScroll, { passive: true });
-            window.addEventListener('resize', resizeCanvas);
+  <script>
+    (() => {
+      const FRAME_COUNT = 238;
+      const FRAME_PATH = (index) =>
+        `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
 
       const canvas = document.getElementById('canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
@@ -959,5 +1078,4 @@
     })();
   </script>
 </body>
-
 </html>
