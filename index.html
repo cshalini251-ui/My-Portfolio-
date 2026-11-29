@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -952,8 +952,13 @@
   <script>
     (() => {
       const FRAME_COUNT = 238;
-      const FRAME_PATH = (index) =>
-        `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+      const FRAME_PATH = (index) => {
+        const filename = `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+        // Works whether running inside /pixcels root or root directory
+        return (window.location.pathname.endsWith('/pixcels/') || window.location.pathname.endsWith('/pixcels/index.html') || !window.location.pathname.includes('/pixcels'))
+          ? filename
+          : `pixcels/${filename}`;
+      };
 
       const canvas = document.getElementById('canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
