@@ -687,14 +687,103 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .navbar {
+        background: rgba(11, 8, 9, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(246, 241, 233, 0.08);
+      }
+      .nav-inner {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .nav-brand {
+        font-size: 17px;
+      }
+      .nav-avatar {
+        width: 28px;
+        height: 28px;
+      }
+      .nav-links {
+        width: 100%;
+        order: 3;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 4px;
+        gap: 16px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        font-size: 10.5px;
+        padding: 4px 0;
+      }
+      .nav-year {
+        font-size: 10px;
+      }
+      .hero {
+        padding-top: 110px;
+        min-height: auto;
+        padding-bottom: 60px;
+      }
+      .hero-title {
+        font-size: clamp(48px, 16vw, 110px);
+        margin: 16px 0 24px;
+      }
+      .hero-actions {
+        width: 100%;
+      }
+      .hero-actions .resume-btn {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+        padding: 12px 14px;
+      }
+      .stamp {
+        display: none;
+      }
+      .projects-section,
+      .exp-edu-section,
+      .skills-section,
+      .footer-section {
+        padding: 60px 0;
+        min-height: auto;
+      }
+      .section-header {
+        margin-bottom: 28px;
+      }
+      .section-label {
+        font-size: 11px;
+      }
+      .glass-card {
+        padding: 20px;
+      }
+    }
+
     @media (max-width: 600px) {
       .hero-body {
         flex-direction: column;
         align-items: flex-start;
+        gap: 24px;
       }
       .skills-grid,
       .footer-grid {
         grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        gap: 32px;
+      }
+      .footer-cta {
+        font-size: 32px;
+        line-height: 1.1;
+      }
+      .monogram {
+        justify-self: start;
+        margin-top: 8px;
       }
     }
   </style>
