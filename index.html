@@ -55,6 +55,7 @@
       display: block;
       z-index: 0;
       pointer-events: none;
+      opacity: 0.92;
     }
 
     /* Subtle readability vignette without hiding the animation */
@@ -67,8 +68,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 65% 45%, rgba(10, 6, 8, 0.08) 0%, rgba(10, 6, 8, 0.48) 100%),
-        linear-gradient(to bottom, rgba(10, 6, 8, 0.25) 0%, rgba(10, 6, 8, 0.14) 40%, rgba(10, 6, 8, 0.5) 100%);
+        radial-gradient(circle at 50% 50%, rgba(11, 8, 9, 0.05) 0%, rgba(11, 8, 9, 0.42) 100%),
+        linear-gradient(to bottom, rgba(11, 8, 9, 0.2) 0%, rgba(11, 8, 9, 0.05) 40%, rgba(11, 8, 9, 0.35) 100%);
     }
 
     main {
@@ -1041,13 +1042,8 @@
   <script>
     (() => {
       const FRAME_COUNT = 238;
-      const FRAME_PATH = (index) => {
-        const filename = `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
-        // Works whether running inside /pixcels root or root directory
-        return (window.location.pathname.endsWith('/pixcels/') || window.location.pathname.endsWith('/pixcels/index.html') || !window.location.pathname.includes('/pixcels'))
-          ? filename
-          : `pixcels/${filename}`;
-      };
+      const FRAME_PATH = (index) =>
+        `ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
 
       const canvas = document.getElementById('canvas');
       const ctx = canvas.getContext('2d', { alpha: false });
