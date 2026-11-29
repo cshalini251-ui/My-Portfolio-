@@ -1,1 +1,1 @@
-https://shaliniworld.netlify.app/       # My-Portfolio
+https://worldofshalini.netlify.app/      # My-Portfolio
